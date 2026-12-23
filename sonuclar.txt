@@ -1,0 +1,65 @@
+======================================================================
+YAPAY SİNİR AĞI (YSA) İLE EL YAZISI RAKAM TANIMA (MNIST)
+Öğrenci: Ayşenur Daştan | Öğrenci No: 25019921041
+======================================================================
+
+--- AŞAMA 1: VERİ SETİ BOYUTLARI VE ÖN İŞLEME ---
+Eğitim görüntüleri (x_train) boyutu : (60000, 28, 28)
+Eğitim etiketleri  (y_train) boyutu : (60000,)
+Test görüntüleri   (x_test)  boyutu : (10000, 28, 28)
+Test etiketleri    (y_test)  boyutu : (10000,)
+Normalizasyon öncesi piksel aralığı : [0, 255]
+Örnek görüntüler kaydedildi         : images\ornek_veriler.png
+Normalizasyon sonrası piksel aralığı: [0.0, 1.0]
+
+--- AŞAMA 2: MODEL MİMARİSİ VE ÖZETİ ---
+Model: "MNIST_YSA_Modeli"
+┌─────────────────────────────────┬────────────────────────┬───────────────┐
+│ Layer (type)                    │ Output Shape           │       Param # │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ flatten (Flatten)               │ (None, 784)            │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 128)            │       100,480 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 64)             │         8,256 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_2 (Dense)                 │ (None, 10)             │           650 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 109,386 (427.29 KB)
+ Trainable params: 109,386 (427.29 KB)
+ Non-trainable params: 0 (0.00 B)
+
+
+--- AŞAMA 3: MODEL DERLEME VE EĞİTİM ---
+Optimizer  : adam
+Loss       : sparse_categorical_crossentropy
+Metrics    : ['accuracy']
+Epochs     : 5
+Batch Size : 64
+1 Epoch İterasyon Sayısı : 938 (ceil(60000 / 64))
+Toplam İterasyon Sayısı  : 4690 (938 x 5)
+
+
+Eğitim Logları (Epoch Bazında):
+  Epoch 1/5 - loss: 0.2813 - accuracy: 0.9195 (%91.95)
+  Epoch 2/5 - loss: 0.1165 - accuracy: 0.9658 (%96.58)
+  Epoch 3/5 - loss: 0.0800 - accuracy: 0.9760 (%97.60)
+  Epoch 4/5 - loss: 0.0597 - accuracy: 0.9820 (%98.20)
+  Epoch 5/5 - loss: 0.0445 - accuracy: 0.9871 (%98.71)
+
+--- AŞAMA 4: TEST VERİ SETİ DEĞERLENDİRMESİ ---
+Test Kaybı (Test Loss)        : 0.0772
+Test Doğruluğu (Test Accuracy): 0.9760 (%97.60)
+
+Eğitim grafikleri kaydedildi  : images\egitim_grafikleri.png
+Seçilen 5 Test Görüntüsü İçin Model Tahminleri:
+  Test İndeks #0: Gerçek=7, Tahmin=7, Güven=%99.99 [DOĞRU]
+  Test İndeks #1: Gerçek=2, Tahmin=2, Güven=%100.00 [DOĞRU]
+  Test İndeks #2: Gerçek=1, Tahmin=1, Güven=%99.34 [DOĞRU]
+  Test İndeks #3: Gerçek=0, Tahmin=0, Güven=%99.86 [DOĞRU]
+  Test İndeks #4: Gerçek=4, Tahmin=4, Güven=%99.41 [DOĞRU]
+Tahmin sonuçları kaydedildi   : images\tahmin_sonuclari.png
+
+======================================================================
+TÜM AŞAMALAR BAŞARIYLA TAMAMLANDI.
+======================================================================
